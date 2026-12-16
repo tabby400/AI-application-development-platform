@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   BASE LAYOUT
+========================= */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #000000;
+  color: #EAEAEA;
+}
+
+/* =========================
+   TYPOGRAPHY SYSTEM
+   Syne = Display, Space Mono = Body
+========================= */
+body {
+  font-family: "Space Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings / Brand / Display */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Syne", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* =========================
+   PREMIUM RENDERING & UI
+========================= */
+::selection {
+  background: #8A2EFF;
+  color: #000000;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #3B0A75; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #8A2EFF; }
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Chip Glow (Purple + Silver Core) */
+@keyframes chip-glow {
+  0%, 100% { 
+    border-color: rgba(138, 46, 255, 0.4); 
+    box-shadow: 0 0 10px rgba(138, 46, 255, 0.3), 0 0 2px rgba(234, 234, 234, 0.1); 
+  }
+  50% { 
+    border-color: rgba(168, 85, 247, 0.6); 
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.5), 0 0 8px rgba(234, 234, 234, 0.3); 
+  }
+}
+
+.chip-style {
+  animation: chip-glow 4s infinite ease-in-out;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(234, 234, 234, 0.1);
+}
+
+.chip-style:hover {
+  border-color: #8A2EFF;
+  box-shadow: 0 0 30px rgba(138, 46, 255, 0.7), 0 0 10px rgba(234, 234, 234, 0.4);
+  transform: scale(1.08);
+}
+/* =========================
+   FIX FOR CLIPPED DESCENDERS
+========================= */
+/* Fix for Syne font descenders hanging below the baseline */
+h1 {
+  overflow: visible !important;
+  display: block;
+}
+
+/* Ensure the root layout doesn't hard-clip the bottom */
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
