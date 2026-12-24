@@ -26,9 +26,9 @@ class VideoAgent:
         self.provider = get_video_provider()
 
 
-    # =====================================================
+   
     # FIND ASSETS THAT SHOULD BE ANIMATED
-    # =====================================================
+   
 
     def get_animated_assets(
         self,
@@ -64,9 +64,9 @@ class VideoAgent:
         return animated_assets
 
 
-    # =====================================================
+   
     # SINGLE VIDEO GENERATION
-    # =====================================================
+    
 
     def generate_video(
         self,

@@ -27,17 +27,16 @@ class RailwayProvider(DeploymentProvider):
         print(f"[RAILWAY] Build context: {build_path}")
 
 
-        # ==========================================
         # REAL RAILWAY DEPLOYMENT GOES HERE
         #
-        # Steps:
+        # Stepsfor railway but ill need to buy the credits first now im in mock docker
         # 1. Create Railway project/service
         # 2. Upload generated application
         # 3. Set environment variables
         # 4. Trigger deployment
         # 5. Wait for deployment completion
         # 6. Retrieve generated URL
-        # ==========================================
+        
 
 
         # Temporary placeholder until Railway API is connected
@@ -71,10 +70,10 @@ class RailwayProvider(DeploymentProvider):
         print(f"[RAILWAY] Destroying {deployment_id}")
 
 
-        # ==========================================
+        
         # REAL IMPLEMENTATION:
         # Call Railway API to remove service
-        # ==========================================
+       
 
 
         return {
@@ -89,10 +88,10 @@ class RailwayProvider(DeploymentProvider):
         deployment_id: str
     ):
 
-        # ==========================================
+       
         # REAL IMPLEMENTATION:
         # Fetch deployment logs from Railway
-        # ==========================================
+      
 
         return {
             "deployment_id": deployment_id,

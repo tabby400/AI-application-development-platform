@@ -18,17 +18,17 @@ class DevOpsAgent:
 
         env = assembled.get("env") or {"PORT": "8000"}
 
-        # -----------------------------
+       
         # STEP 1: MATERIALIZE APP
-        # -----------------------------
+       
         materializer.materialize(
             assembled=assembled,
             build_path=build_path,
         )
 
-        # -----------------------------
-        # STEP 2: DEPLOY (MOCK OR REAL PROVIDER)
-        # -----------------------------
+       
+        # STEP 2: DEPLOY can be MOCK OR REAL PROVIDER   you choose in config...env
+       
         provider = get_deployment_provider()
 
         result = await provider.deploy(
@@ -37,9 +37,8 @@ class DevOpsAgent:
             env=env,
         )
 
-        # -----------------------------
         # STEP 3: EXTRACT URL
-        # -----------------------------
+      
         deployment_url = (
             result.get("deployment_url")
             or result.get("url")
@@ -51,9 +50,9 @@ class DevOpsAgent:
 
         deployment_url = deployment_url.strip()
 
-        # -----------------------------
+        
         # STEP 4: VALIDATE URL
-        # -----------------------------
+       
         environment = payload.get("environment", "development")
 
         is_local = (
@@ -66,9 +65,9 @@ class DevOpsAgent:
                 f"Invalid deployment URL in production: {deployment_url}"
             )
 
-        # -----------------------------
+      
         # STEP 5: NORMALIZE RESULT
-        # -----------------------------
+        
         result["deployment_url"] = deployment_url
         result["url"] = deployment_url
         result["preview_url"] = deployment_url
@@ -79,20 +78,20 @@ class DevOpsAgent:
 
         result["timestamp"] = datetime.now(timezone.utc).isoformat()
 
-        # -----------------------------
+       
         # STEP 6: STORE ARTIFACT
-        # -----------------------------
+       
         storage = save_artifact(
             build_id=build_id,
             agent="devops",
             data=result,
         )
 
-        # -----------------------------
+       
         # FINAL RETURN (FIXED CONTRACT)
-        # -----------------------------
+        
         return {
-            "artifact": result,   # ✅ REQUIRED for activity
+            "artifact": result,   # THIS IS REALLY REQUIRED for activity
             "storage": storage,
             "deployment_url": deployment_url,
             "url": deployment_url,

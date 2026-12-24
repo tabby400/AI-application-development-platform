@@ -46,7 +46,7 @@ class TestingAgent:
         }
 
     
-    # SAFE EMIT (NO ASYNC BUGS)
+    # SAFE EMIT ....thers no async bugs 
     
     def _emit(self, build_id: str, event_type: str, progress: int, message: str):
         try:

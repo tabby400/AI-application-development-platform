@@ -30,9 +30,9 @@ class DockerLocalProvider(DeploymentProvider):
         print(f"[DOCKER] Building {container_name}")
         print(f"[DOCKER] Context: {build_path}")
 
-        # ---------------------------------
-        # Build image
-        # ---------------------------------
+       
+        # for building  image
+        
         subprocess.run(
             [
                 "docker",
@@ -45,9 +45,9 @@ class DockerLocalProvider(DeploymentProvider):
             check=True,
         )
 
-        # ---------------------------------
-        # Remove existing container
-        # ---------------------------------
+        
+        # for removing existing container
+        
         subprocess.run(
             [
                 "docker",
@@ -60,9 +60,9 @@ class DockerLocalProvider(DeploymentProvider):
 
         print(f"[DOCKER] Starting container...")
 
-        # ---------------------------------
-        # Run container
-        # ---------------------------------
+        
+        # Running the container
+        
         subprocess.run(
             [
                 "docker",
@@ -79,7 +79,7 @@ class DockerLocalProvider(DeploymentProvider):
             check=True,
         )
 
-        # Local preview URL
+        # Local preview url
         url = f"http://localhost:{host_port}"
 
         self.running[build_id] = container_name

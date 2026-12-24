@@ -34,9 +34,9 @@ class ProjectAssembler:
     ) -> Dict[str, Any]:
 
 
-        # -----------------------------
+       
         # Validate spec
-        # -----------------------------
+      
 
         if not spec:
             raise ValueError(
@@ -57,10 +57,9 @@ class ProjectAssembler:
             )
 
 
-        # -----------------------------
+      
         # Normalize agent outputs
-        # -----------------------------
-
+        
         def unwrap(
             agent_result: Dict[str, Any]
         ) -> Dict[str, Any]:
@@ -97,9 +96,9 @@ class ProjectAssembler:
 
 
 
-        # -----------------------------
+       
         # Build assembled contract
-        # -----------------------------
+        
 
         assembled = {
 
@@ -108,9 +107,9 @@ class ProjectAssembler:
             "build_id": build_id,
 
 
-            # -------------------------
+            
             # BuildSpec (source of truth)
-            # -------------------------
+            
 
             "spec": copy.deepcopy(
                 spec.model_dump()
@@ -120,10 +119,9 @@ class ProjectAssembler:
 
 
 
-            # -------------------------
+            
             # Aggregated artifacts
-            # -------------------------
-
+           
             "artifacts": {
 
                 "ui": copy.deepcopy(
@@ -152,9 +150,9 @@ class ProjectAssembler:
 
                 # CLAUDE 3D COMPOSER OUTPUT
                 # Contains:
-                # - scene configuration
-                # - 3D composition data
-                # - asset placement
+                # scene configuration
+                # the 3D composition data
+                # also has asset placement
 
                 "composer": copy.deepcopy(
                     composer_output or {}
@@ -164,9 +162,9 @@ class ProjectAssembler:
 
 
 
-            # -------------------------
-            # DevOps-friendly view layer
-            # -------------------------
+            
+            # DevOps friendly view layer
+            
 
             "devops_view": {
 
@@ -189,9 +187,9 @@ class ProjectAssembler:
 
 
 
-            # -------------------------
+           
             # Pipeline metadata
-            # -------------------------
+           
 
             "pipeline": {
 
@@ -220,9 +218,9 @@ class ProjectAssembler:
 
 
 
-            # -------------------------
+            
             # Build status
-            # -------------------------
+            
 
             "status": "ready_for_security_scan",
 

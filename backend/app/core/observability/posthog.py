@@ -45,5 +45,5 @@ def track(
             properties=properties or {},
         )
     except Exception as e:
-        # Never crash the system because analytics failed
+        # i shld never crash the system because analytics failed
         print(f"[POSTHOG ERROR] {e}")

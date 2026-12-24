@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 from app.core.supabase import engine_client as client
 
 
-# =========================================================
+
 # BUILDS
-# =========================================================
+
 def create_build(build_id: str, project_id: str, spec: dict):
     payload = {
         "id": build_id,
@@ -50,9 +50,9 @@ def update_build_status(build_id: str, status: str):
         raise
 
 
-# =========================================================
+
 # BUILD SPECS
-# =========================================================
+
 def get_next_version(build_id: str) -> int:
     try:
         res = (
@@ -101,9 +101,9 @@ def save_build_spec(build_id: str, spec_json: dict):
         raise
 
 
-# =========================================================
-# AGENT RUNS
-# =========================================================
+
+# the AGENT RUNS
+
 def start_agent_run(build_id: str, agent: str):
     run_id = str(uuid.uuid4())
 
@@ -153,9 +153,9 @@ def finish_agent_run(run_id: str, status: str = "complete", error: str = None):
         raise
 
 
-# =========================================================
+
 # SECURITY SCORES
-# =========================================================
+
 def save_security_score(
     build_id: str,
     score: int,
@@ -184,9 +184,9 @@ def save_security_score(
         raise
 
 
-# =========================================================
+
 # DEPLOYMENTS
-# =========================================================
+
 def create_deployment(
     build_id: str,
     url: str,
@@ -215,9 +215,9 @@ def create_deployment(
         raise
 
 
-# =========================================================
+
 # VERSIONS
-# =========================================================
+
 def create_version(
     build_id: str,
     version_num: int,
@@ -273,4 +273,4 @@ def get_version(version_id: str):
         )
     except Exception as e:
         print(f"[get_version ERROR] {e}")
-        raise
+        rais

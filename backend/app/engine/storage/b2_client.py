@@ -29,16 +29,16 @@ class B2Client:
         self.b2 = None
         self.bucket = None
 
-        # =====================================================
+        
         # MOCK MODE (Missing configuration)
-        # =====================================================
+        
         if not all([self.key_id, self.app_key, self.bucket_name]):
             print("[B2 WARNING] Missing Backblaze configuration → running in MOCK MODE")
             return
 
-        # =====================================================
+       
         # CONNECT TO BACKBLAZE
-        # =====================================================
+       
         try:
             info = InMemoryAccountInfo()
 
@@ -64,9 +64,9 @@ class B2Client:
             self.b2 = None
             self.bucket = None
 
-    # =====================================================
+    
     # FILE UPLOAD
-    # =====================================================
+    
     def upload_file(
         self,
         file_path: str,
@@ -95,9 +95,8 @@ class B2Client:
 
         return url
 
-    # =====================================================
     # JSON UPLOAD
-    # =====================================================
+    
     def upload_json(
         self,
         build_id: str,
@@ -136,9 +135,9 @@ class B2Client:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
 
-    # =====================================================
+    
     # LIST EXPIRED USER UPLOADS
-    # =====================================================
+    
     def list_user_uploads(
         self,
         older_than_days: int,
@@ -192,9 +191,9 @@ class B2Client:
 
         return old_uploads
 
-    # =====================================================
+    
     # DELETE FILE VERSION
-    # =====================================================
+    
     def delete_file(
         self,
         file_id: str,

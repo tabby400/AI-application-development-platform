@@ -86,15 +86,14 @@ class BuildSpec(BaseModel):
 
     created_at: str
 
-    # ==========================================
     # MEDIA PIPELINE INPUT
-    # ==========================================
+   
 
     media_plan: Optional[MediaPlan] = None
 
-    # ==========================================
+   
     # MEDIA PIPELINE OUTPUTS
-    # ==========================================
+    
 
     generated_images: Optional[Dict[str, Any]] = None
 
@@ -102,8 +101,8 @@ class BuildSpec(BaseModel):
 
     composer_output: Optional[Dict[str, Any]] = None
 
-    # ==========================================
+    
     # ASSET MANIFEST
-    # ==========================================
+    
 
     asset_manifest: Optional[Dict[str, Any]] = None

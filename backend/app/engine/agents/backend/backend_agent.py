@@ -7,7 +7,7 @@ from app.engine.llm.factory import get_llm_provider
 from app.engine.models.build_spec import BuildSpec
 from app.engine.storage.artifacts import save_artifact
 
-# SAFE EMIT (NEW STANDARD)
+# SAFE EMIT  the NEW STANDARD
 from app.engine.events.event_utils import safe_emit
 from app.engine.events.event_schema import BuildEvent
 

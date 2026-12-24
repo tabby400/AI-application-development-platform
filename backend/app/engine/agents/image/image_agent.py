@@ -34,10 +34,10 @@ class ImageAgent:
         self.provider = get_image_provider()
         self.b2 = B2Client()
 
-    # =====================================================
+   
     # BATCH IMAGE GENERATION
     # Called by Temporal activity
-    # =====================================================
+    
 
     def generate_images(
         self,
@@ -74,9 +74,9 @@ class ImageAgent:
             "generated_images": generated_assets
         }
 
-    # =====================================================
+ 
     # SINGLE IMAGE GENERATION
-    # =====================================================
+ 
 
     def generate_image(
         self,
@@ -127,9 +127,9 @@ class ImageAgent:
             "model": result["model"]
         }
 
-    # =====================================================
+    
     # DOWNLOAD IMAGE + STORE IN B2
-    # =====================================================
+ 
 
     def store_image(
         self,
@@ -141,7 +141,7 @@ class ImageAgent:
         temp_path = None
 
         try:
-            # MOCK MODE: fake provider URL
+            # mock mode is in use here for image : fake provider URL
             if image_url.startswith("mock://"):
                 # Tiny 1x1 transparent PNG
                 png_bytes = base64.b64decode(

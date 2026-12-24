@@ -20,9 +20,9 @@ class BillingService:
 
         price_id = STRIPE_PRO_PRICE_ID if plan == "PRO" else STRIPE_ELITE_PRICE_ID
 
-        # =========================
-        # GET USER (SAFE)
-        # =========================
+       
+        # GET USER 
+       
         user_resp = (
             platform_client
             .schema("platform")
@@ -41,9 +41,9 @@ class BillingService:
 
         customer_id = user.get("stripe_customer_id")
 
-        # =========================
+       
         # CREATE STRIPE CUSTOMER
-        # =========================
+      
         if not customer_id:
             customer = stripe.Customer.create(
                 email=email,
@@ -56,9 +56,9 @@ class BillingService:
                 .eq("id", user_id) \
                 .execute()
 
-        # =========================
+      
         # CREATE CHECKOUT SESSION
-        # =========================
+        
         session = stripe.checkout.Session.create(
             customer=customer_id,
             mode="subscription",

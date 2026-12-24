@@ -22,7 +22,7 @@ class AssetManifestService:
 
     def __init__(self):
         # Temporary V1 storage.
-        # Later this can move to Supabase/Postgres.
+        # Later  i will have tomove to Supabase/Postgres.
         self.manifests: Dict[str, List[AssetItem]] = {}
 
     def add_asset(

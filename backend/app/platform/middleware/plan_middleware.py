@@ -16,21 +16,21 @@ class PlanEnforcementMiddleware(BaseHTTPMiddleware):
 
         path = request.url.path
 
-        # =================================================
-        # 0. ALLOW CORS PREFLIGHT (CRITICAL FOR FRONTEND)
-        # =================================================
+        
+        #  ALLOW CORS PREFLIGHT CRITICAL FOR FRONTEND
+       
         if request.method == "OPTIONS":
             return await call_next(request)
 
-        # =================================================
-        # 1. PUBLIC ROUTES (NO AUTH REQUIRED)
-        # =================================================
+        
+        #  PUBLIC ROUTES (NO AUTH REQUIRED)
+       
         if path in ["/", "/health", "/docs", "/openapi.json"]:
             return await call_next(request)
 
-        # =================================================
-        # 2. SKIP SYSTEM + AUTH + BILLING ROUTES
-        # =================================================
+        
+        #  SKIP SYSTEM WITH AUTH WITH BILLING ROUTES
+       
         if (
             path.startswith("/auth")
             or path.startswith("/platform/billing")
@@ -39,29 +39,29 @@ class PlanEnforcementMiddleware(BaseHTTPMiddleware):
         ):
             return await call_next(request)
 
-        # =================================================
-        # 2.5 SKIP PREVIEW ROUTES (FIX FOR IFRAME)
-        # =================================================
+       
+        #  SKIP PREVIEW ROUTES FIX FOR IFRAME
+       
         if path.startswith("/preview"):
             return await call_next(request)
 
-        # =================================================
-        # 3. TEMP DEV BYPASS (BUILD SYSTEM TESTING)
-        # =================================================
+       
+        #  TEMP DEV BYPASS (BUILD SYSTEM TESTING)
+       
         if path.startswith("/build"):
-            # ⚠️ TEMPORARY:
+            #  THIS IS TEMPORARY
             # We bypass plan enforcement while testing:
-            # - Temporal workflows
-            # - Versioning system (B-17)
-            # - Build pipeline stability
+            # Temporal workflows
+            #  Versioning system (B-17)
+            #  Build pipeline stability
             #
             # IMPORTANT:
-            # REMOVE THIS once auth + billing enforcement is stable.
+            # REMOVE THIS once auth WITH billing enforcement ibecomes stable.
             return await call_next(request)
 
-        # =================================================
-        # 4. GET USER (REQUIRES AUTH MIDDLEWARE)
-        # =================================================
+        
+        #  GET USER REQUIRES AUTH MIDDLEWARE
+       
         user = getattr(request.state, "user", None)
 
         if not user:
@@ -72,9 +72,9 @@ class PlanEnforcementMiddleware(BaseHTTPMiddleware):
 
         user_id = user["id"]
 
-        # =================================================
-        # 5. FETCH PLAN FROM SUPABASE
-        # =================================================
+        
+        #  FETCH PLAN FROM SUPABASE
+       
         result = (
             platform_client
             .schema("platform")
@@ -92,9 +92,9 @@ class PlanEnforcementMiddleware(BaseHTTPMiddleware):
         # attach for downstream usage
         request.state.plan = plan
 
-        # =================================================
-        # 6. FEATURE GATING RULES (POST-TESTING LOGIC)
-        # =================================================
+        
+        #  FEATURE GATING RULES (POST-TESTING LOGIC)
+
         # NOTE:
         # This will ONLY become active after /build bypass is removed
         if path.startswith("/build") and plan == "FREE":

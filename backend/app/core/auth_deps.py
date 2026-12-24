@@ -9,7 +9,7 @@ from app.core.config import SUPABASE_URL
 # Authorization: Bearer (token here) is expected
 security = HTTPBearer()
 
-# jwks endpoint has the supabase public keys 
+# jwks endpoint has the supabase public keys yess
 #keys are used to verify jwt signatures
 JWKS_URL = f"{SUPABASE_URL}/auth/v1/.well-known/jwks.json"
 
@@ -26,7 +26,7 @@ async def get_jwks():
 
     now = time.time()
 
-    # Return cached keys if still valid
+    # return cached ,,keys if still valid
     if (
         _jwks_cache is not None
         and now - _jwks_last_fetch < JWKS_CACHE_TTL

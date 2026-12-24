@@ -35,7 +35,7 @@ async def emit_event(event: BuildEvent):
         "timestamp": safe(event_data.get("timestamp")),
     }
 
-    # 🔥 ALWAYS include deployment_url key (VERY IMPORTANT FOR FRONTEND)
+    #  ALWAYS include deployment_url key (is important as is used in frontend)
     payload["deployment_url"] = safe(event_data.get("deployment_url"))
 
     await redis_client.xadd(stream_key, payload)

@@ -18,7 +18,7 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
 
     await websocket.accept()
 
-    # 🔥 TEST EVENT (REMOVE LATER IF NEEDED)
+    # this is a testing event ,i need to remove later
     await websocket.send_json({
         "event_type": "test",
         "deployment_url": "http://localhost:8000/docs"
@@ -27,7 +27,7 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
     stream_key = build_stream_key(build_id)
     print("STREAM KEY:", stream_key)
 
-    # ✅ FIX: safer start position
+    # needs a  fix : safer start position
     last_id = "0-0"
 
     try:
@@ -36,7 +36,7 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
             try:
                 response = await redis.xread(
                     {stream_key: last_id},
-                    block=1000,   # ✅ lower block time = faster responsiveness
+                    block=1000,   # lower block time which means faster responsiveness
                     count=10
                 )
 
@@ -45,7 +45,7 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
                 await asyncio.sleep(1)
                 continue
 
-            # ✅ no new messages
+            # no new messages
             if not response:
                 continue
 
@@ -57,9 +57,9 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
 
                     last_id = message_id
 
-                    # -----------------------------
-                    # SAFE PARSING
-                    # -----------------------------
+                  
+                    # safe parsing
+            
                     event_type = (data.get("event_type") or "").strip()
 
                     if not event_type:
@@ -81,9 +81,9 @@ async def websocket_endpoint(websocket: WebSocket, build_id: str):
                     except:
                         payload["progress"] = 0
 
-                    # -----------------------------
-                    # URL NORMALIZATION
-                    # -----------------------------
+                   
+                    # normalization of url
+                  
                     deployment_url = (
                         data.get("deployment_url")
                         or data.get("url")

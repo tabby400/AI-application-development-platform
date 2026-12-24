@@ -20,24 +20,24 @@ class BuildMaterializer:
         backend = artifacts.get("backend", {}).get("files", {})
         database = artifacts.get("database", {}).get("files", {})
 
-        # -------------------------------------------------
+       
         # Write generated files
-        # -------------------------------------------------
+       
         self._write_files(build_path, ui)
         self._write_files(build_path, backend)
         self._write_files(build_path, database)
 
-        # -------------------------------------------------
+      
         # Generate Dockerfile
-        # -------------------------------------------------
+        
         self._write_dockerfile(build_path, assembled)
 
         return build_path
 
 
-    # =====================================================
+    
     # Supports BOTH dict and list formats
-    # =====================================================
+   
     def _write_files(self, root: str, files):
 
         if not files:
@@ -66,9 +66,9 @@ class BuildMaterializer:
                 continue
 
 
-            # ---------------------------------------------
+           
             # Clean generated requirements
-            # ---------------------------------------------
+           -
             if path == "requirements.txt":
                 content = self._sanitize_requirements(content)
 
@@ -87,9 +87,9 @@ class BuildMaterializer:
 
 
 
-    # =====================================================
-    # Remove invalid AI-generated dependencies
-    # =====================================================
+   
+    # Remove invalid AI generated dependencies
+    
     def _sanitize_requirements(self, content: str) -> str:
 
         blocked_packages = [
@@ -122,9 +122,8 @@ class BuildMaterializer:
 
 
 
-    # =====================================================
-    # Dockerfile
-    # =====================================================
+    # Dockerfile to be used to create the image
+    
     def _write_dockerfile(
         self,
         root: str,

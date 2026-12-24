@@ -192,10 +192,8 @@ USER REQUEST:
         assets: list
     ) -> Dict[str, Any]:
 
-
-        # =========================
-        # NORMALIZE UPLOADS
-        # =========================
+        # normalizing uploads
+        
 
         uploaded_assets = []
 
@@ -233,9 +231,9 @@ USER REQUEST:
 
 
 
-        # =========================
-        # NORMALIZE MEDIA PLAN
-        # =========================
+       
+        # normalizing edia plan
+        
 
         media_plan = data.get(
             "media_plan",
@@ -265,9 +263,9 @@ USER REQUEST:
 
 
 
-        # =========================
+        
         # CLEAN GENERATED IMAGES
-        # =========================
+     
 
         cleaned_images = []
 
@@ -336,9 +334,9 @@ USER REQUEST:
 
 
 
-        # =========================
+    
         # CLEAN USER UPLOADS
-        # =========================
+        
 
         for upload in media_plan.get(
             "user_uploads",
@@ -353,9 +351,9 @@ USER REQUEST:
 
 
 
-        # =========================
+     
         # NORMALIZE STACK
-        # =========================
+       
 
         raw_stack = data.get(
             "stack"
@@ -412,9 +410,9 @@ USER REQUEST:
 
 
 
-        # =========================
+        
         # FINAL BUILDSPEC
-        # =========================
+      
 
         return {
 

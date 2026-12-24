@@ -46,9 +46,9 @@ async def upload_media(
 
 
 
-        # =========================
+       
         # UPLOAD TO B2
-        # =========================
+        
 
         asset = upload_service.upload(
             build_id=build_id,
@@ -59,9 +59,9 @@ async def upload_media(
 
 
 
-        # =========================
+        
         # ADD TO ASSET MANIFEST
-        # =========================
+       
 
         manifest_service.add_asset(
             build_id=build_id,
@@ -74,9 +74,9 @@ async def upload_media(
 
 
 
-        # =========================
+       
         # GENERATE BUILD MANIFEST
-        # =========================
+       
 
         manifest = manifest_service.generate_manifest(
             build_id

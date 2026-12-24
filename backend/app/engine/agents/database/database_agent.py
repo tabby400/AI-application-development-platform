@@ -7,7 +7,7 @@ from app.engine.llm.factory import get_llm_provider
 from app.engine.storage.artifacts import save_artifact
 from app.engine.models.build_spec import BuildSpec
 
-# SAFE EMIT (standardized)
+# SAFE EMIT standardized
 from app.engine.events.event_utils import safe_emit
 from app.engine.events.event_schema import BuildEvent
 
@@ -164,7 +164,7 @@ OUTPUT FORMAT:
         except Exception:
             return {"artifact": {}}
 
-    # VALIDATION (SELF-HEALING ONLY)
+    # VALIDATION self healing  ONLY
     def _validate(self, data: Dict[str, Any]) -> Dict[str, Any]:
 
         artifact = data.get("artifact", {})
